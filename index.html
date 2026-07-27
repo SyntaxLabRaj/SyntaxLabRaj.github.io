@@ -247,6 +247,59 @@ footer{border-top:1px solid var(--stroke);padding:2.2rem 0;font-size:.84rem;colo
 .wa:hover{transform:scale(1.08)}
 .wa svg{width:30px;height:30px;fill:#fff}
 
+/* ============ contact ============ */
+.contact-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:1.6rem;margin-top:2.8rem;align-items:start}
+.cform{background:rgba(12,16,38,.8);border:1px solid var(--stroke);border-radius:20px;padding:1.9rem;position:relative}
+.cform::before{content:"";position:absolute;inset:-1px;border-radius:21px;padding:1px;background:var(--grad);background-size:300% 100%;animation:gflow 6s linear infinite;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.cform h3{font-family:var(--disp);font-size:1.25rem;margin-bottom:.8rem}
+.cform label{font-size:.76rem;font-weight:700;display:block;margin:.85rem 0 .35rem;color:#C6CEEC}
+.cform input,.cform select,.cform textarea{width:100%;padding:.78rem .95rem;border:1.5px solid var(--stroke);border-radius:11px;font-family:var(--sans);font-size:.92rem;background:rgba(255,255,255,.05);color:var(--text);transition:border-color .2s,box-shadow .2s;resize:vertical}
+.cform select option{background:#0C1026;color:var(--text)}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(76,169,255,.15)}
+.cform .btn{width:100%;margin-top:1.2rem}
+.cinfo{display:grid;gap:1rem}
+.ci{display:flex;gap:1rem;align-items:flex-start;background:var(--card);border:1px solid var(--stroke);border-radius:16px;padding:1.2rem 1.3rem;transition:border-color .2s,transform .2s}
+.ci:hover{border-color:rgba(76,169,255,.45);transform:translateX(5px)}
+.ci-ic{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(61,90,254,.15);border:1px solid rgba(61,90,254,.3);display:grid;place-items:center;font-size:1.25rem}
+.ci b{font-family:var(--disp);font-size:.98rem;display:block;margin-bottom:.2rem}
+.ci p{font-size:.86rem;color:var(--dim)}
+.map-wrap{border-radius:18px;overflow:hidden;border:1px solid var(--stroke);height:250px;position:relative;background:#0B0F26 url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="40"><text x="60" y="24" text-anchor="middle" fill="%2398A2C9" font-family="monospace" font-size="11">Loading map…</text></svg>') center no-repeat}
+.map-wrap iframe{width:100%;height:100%;border:0;filter:grayscale(.2) contrast(1.05);position:relative}
+.map-open{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(6,8,24,.88);backdrop-filter:blur(8px);border:1px solid var(--stroke);color:var(--text);font-size:.8rem;font-weight:700;text-decoration:none;padding:.5rem 1rem;border-radius:999px;white-space:nowrap;transition:border-color .2s}
+.map-open:hover{border-color:var(--cyan)}
+@media(max-width:1000px){.contact-grid{grid-template-columns:1fr}}
+
+/* ============ intro loader ============ */
+#loader{position:fixed;inset:0;z-index:300;background:var(--bg);display:grid;place-items:center;transition:opacity .55s ease,visibility .55s}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.ld{display:flex;flex-direction:column;align-items:center;gap:1.1rem}
+.ld svg{width:92px;height:104px;animation:ldPop .8s cubic-bezier(.2,1.4,.4,1) both}
+.ld svg .draw{stroke-dasharray:300;stroke-dashoffset:300;animation:ldDraw 1s .25s ease forwards}
+@keyframes ldPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes ldDraw{to{stroke-dashoffset:0}}
+.ld .nm{font-family:var(--disp);font-weight:700;font-size:1.4rem;letter-spacing:.14em;background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gflow 3s linear infinite,ldUp .6s .35s cubic-bezier(.2,.8,.2,1) both}
+.ld .tg{font-family:var(--mono);font-size:.62rem;letter-spacing:.3em;color:var(--dim);text-transform:uppercase;animation:ldUp .6s .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ldUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.ld .bar{width:150px;height:2px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+.ld .bar i{display:block;height:100%;width:0;background:var(--grad);animation:ldBar 1.1s .2s ease forwards}
+@keyframes ldBar{to{width:100%}}
+/* failsafe: loader always disappears even if JS fails */
+@media (scripting:none){#loader{display:none}}
+#loader{animation:ldGone 0s 3.5s forwards}
+@keyframes ldGone{to{opacity:0;visibility:hidden;pointer-events:none}}
+
+/* ============ cursor glow + magnetic ============ */
+#cglow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(61,90,254,.16),rgba(76,169,255,.07) 40%,transparent 65%);mix-blend-mode:screen;opacity:0;transition:opacity .4s}
+body.has-cursor #cglow{opacity:1}
+.btn{will-change:transform}
+
+/* ============ word-by-word reveal ============ */
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.wi{display:inline-block;transform:translateY(115%);opacity:0;transition:transform .7s cubic-bezier(.2,.75,.2,1),opacity .5s;transition-delay:var(--wd,0s)}
+.split.in .wi{transform:none;opacity:1}
+.g .wi,.wi.gw{background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gflow 6s ease infinite}
+@media (prefers-reduced-motion:reduce){.wi{transform:none;opacity:1}#cglow{display:none}#loader{display:none}}
+
 /* ============ reveal ============ */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .65s cubic-bezier(.2,.6,.2,1),transform .65s cubic-bezier(.2,.6,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
@@ -317,6 +370,19 @@ footer{border-top:1px solid var(--stroke);padding:2.2rem 0;font-size:.84rem;colo
 </head>
 <body>
 
+<!-- INTRO LOADER -->
+<div id="loader" aria-hidden="true">
+  <div class="ld">
+    <svg viewBox="-84 -92 168 192"><path d="M0 -84 L78 -58 L78 10 Q78 62 0 92 Q-78 62 -78 10 L-78 -58 Z" fill="#1e3a8a"/><path class="draw" d="M0 -70 L64 -48 L64 8 Q64 52 0 78 Q-64 52 -64 8 L-64 -48 Z" fill="none" stroke="#93c5fd" stroke-width="2.5"/><path class="draw" d="M-22 -24 L-42 -2 L-22 20" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="draw" d="M22 -24 L42 -2 L22 20" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="draw" d="M9 -30 L-9 26" fill="none" stroke="#f59e0b" stroke-width="7" stroke-linecap="round"/></svg>
+    <div class="nm">SYNTAX LAB</div>
+    <div class="tg">IT Training Institute</div>
+    <div class="bar"><i></i></div>
+  </div>
+</div>
+
+<!-- CURSOR GLOW -->
+<div id="cglow" aria-hidden="true"></div>
+
 <div id="prog"></div>
 
 <div class="topbar">🚀 <b>New batches starting soon</b> — limited seats · Book your <a href="#demo">free demo class</a> · 📞 88715 70650</div>
@@ -336,6 +402,7 @@ footer{border-top:1px solid var(--stroke);padding:2.2rem 0;font-size:.84rem;colo
         <li><a href="#projects">Projects</a></li>
         <li><a href="#mentor">Mentor</a></li>
         <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
         <li><a class="cta" href="#demo">Book Free Demo</a></li>
       </ul>
     </nav>
@@ -630,6 +697,60 @@ footer{border-top:1px solid var(--stroke);padding:2.2rem 0;font-size:.84rem;colo
   </div>
 </section>
 
+<!-- CONTACT -->
+<section id="contact" style="background:var(--bg-2)">
+  <div class="wrap">
+    <span class="eyebrow">Get In Touch</span>
+    <h2 class="title">Visit us, call us, or <span class="g">send an enquiry</span></h2>
+    <p class="sub">Walk in for a free counselling session, or send your details and we'll get back to you on WhatsApp.</p>
+
+    <div class="contact-grid">
+      <!-- enquiry form -->
+      <div class="cform rv">
+        <h3>Send an enquiry 📩</h3>
+        <label for="c-name">Your name</label>
+        <input id="c-name" type="text" placeholder="e.g. Rahul Sharma" autocomplete="name">
+        <label for="c-phone">Phone number</label>
+        <input id="c-phone" type="tel" placeholder="e.g. 98XXXXXXXX" autocomplete="tel">
+        <label for="c-course">Interested course</label>
+        <select id="c-course">
+          <option>Data Science & AI</option>
+          <option>Data Analyst with Python</option>
+          <option>Programming Languages (C, C++, Java, Python, SQL)</option>
+          <option>Full Stack — Python</option>
+          <option>Full Stack — Java</option>
+          <option>DBMS & SQL</option>
+          <option>Not sure yet — need guidance</option>
+        </select>
+        <label for="c-msg">Your message (optional)</label>
+        <textarea id="c-msg" rows="3" placeholder="e.g. I want to know the fees and batch timing"></textarea>
+        <button class="btn btn-grad" onclick="sendEnquiry()">Send via WhatsApp →</button>
+        <div class="note" style="font-size:.72rem;color:var(--dim);text-align:center;margin-top:.7rem">Your enquiry opens in WhatsApp — nothing is stored on this website.</div>
+      </div>
+
+      <!-- info + map -->
+      <div class="cinfo">
+        <div class="ci rv" style="--d:0s">
+          <span class="ci-ic">📍</span>
+          <div><b>Visit the institute</b><p>FH 462, Deen Dayal Nagar,<br>Gwalior, Madhya Pradesh</p></div>
+        </div>
+        <div class="ci rv" style="--d:.08s">
+          <span class="ci-ic">📞</span>
+          <div><b>Call or WhatsApp</b><p><a href="tel:+918871570650" style="color:var(--cyan);text-decoration:none">88715 70650</a><br>Mon–Sun · 9:00 AM – 8:00 PM</p></div>
+        </div>
+        <div class="ci rv" style="--d:.16s">
+          <span class="ci-ic">🎓</span>
+          <div><b>Free demo class</b><p>Attend one full class free before enrolling — no payment, no pressure.</p></div>
+        </div>
+        <div class="map-wrap rv" style="--d:.24s">
+          <iframe title="Syntax Lab location — Deen Dayal Nagar, Gwalior" src="https://www.google.com/maps?q=Deen+Dayal+Nagar,+Gwalior,+Madhya+Pradesh&z=15&hl=en&output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <a class="map-open" href="https://www.google.com/maps/search/?api=1&query=FH+462+Deen+Dayal+Nagar+Gwalior+Madhya+Pradesh" target="_blank" rel="noopener">📍 Open in Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- FINAL CTA -->
 <section style="padding-top:0">
   <div class="wrap">
@@ -663,6 +784,110 @@ footer{border-top:1px solid var(--stroke);padding:2.2rem 0;font-size:.84rem;colo
 
 <script>
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- intro loader ---- */
+const loader = document.getElementById('loader');
+function hideLoader(){ loader && loader.classList.add('done'); }
+if(reduce){ hideLoader(); }
+else{
+  let shown = false;
+  try{ shown = sessionStorage.getItem('sl_intro')==='1'; sessionStorage.setItem('sl_intro','1'); }catch(e){}
+  if(shown){ hideLoader(); }
+  else{
+    const t0 = performance.now();
+    addEventListener('load', ()=> setTimeout(hideLoader, Math.max(0, 1500-(performance.now()-t0))));
+    setTimeout(hideLoader, 3200); // hard failsafe
+  }
+}
+
+/* ---- custom cursor glow (desktop only) ---- */
+const fine = matchMedia('(pointer:fine)').matches;
+if(fine && !reduce){
+  const glow = document.getElementById('cglow');
+  let mx=innerWidth/2, my=innerHeight/2, gx=mx, gy=my, on=false;
+  addEventListener('mousemove', e=>{
+    mx=e.clientX; my=e.clientY;
+    if(!on){ on=true; document.body.classList.add('has-cursor'); }
+  },{passive:true});
+  (function glowLoop(){
+    gx += (mx-gx)*.09; gy += (my-gy)*.09;
+    glow.style.transform = `translate(${gx}px,${gy}px)`;
+    requestAnimationFrame(glowLoop);
+  })();
+
+  /* ---- magnetic buttons ---- */
+  document.querySelectorAll('.btn').forEach(b=>{
+    b.addEventListener('mousemove', e=>{
+      const r=b.getBoundingClientRect();
+      const dx=(e.clientX-(r.left+r.width/2))/r.width;
+      const dy=(e.clientY-(r.top+r.height/2))/r.height;
+      b.style.transform=`translate(${dx*10}px,${dy*8}px)`;
+    });
+    b.addEventListener('mouseleave', ()=>{ b.style.transform=''; });
+  });
+}
+
+/* ---- hero parallax depth ---- */
+const heroEl = document.querySelector('.hero');
+const heroWrap = document.querySelector('.hero .wrap');
+if(!reduce && heroEl){
+  let ticking=false;
+  addEventListener('scroll', ()=>{
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(()=>{
+      const y = scrollY;
+      if(y < heroEl.offsetHeight){
+        heroWrap.style.transform = `translateY(${y*.14}px)`;
+        heroWrap.style.opacity = Math.max(0, 1 - y/(heroEl.offsetHeight*.9));
+        cv.style.transform = `translateY(${y*.25}px)`;
+      }
+      ticking=false;
+    });
+  },{passive:true});
+  if(fine){
+    heroEl.addEventListener('mousemove', e=>{
+      const dx=(e.clientX/innerWidth-.5), dy=(e.clientY/innerHeight-.5);
+      cv.style.translate = `${dx*18}px ${dy*14}px`;
+    });
+  }
+}
+
+/* ---- word-by-word headline reveal ---- */
+function splitWords(el){
+  el.classList.add('split');
+  let wi=0;
+  (function walk(node){
+    [...node.childNodes].forEach(n=>{
+      if(n.nodeType===3){
+        const frag=document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part=>{
+          if(!part) return;
+          if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(part)); return; }
+          const w=document.createElement('span'); w.className='w';
+          const i=document.createElement('span'); i.className='wi';
+          i.style.setProperty('--wd',(wi++*0.055)+'s');
+          i.textContent=part;
+          if(node.nodeType===1 && node.classList && node.classList.contains('g')) i.classList.add('gw');
+          w.appendChild(i); frag.appendChild(w);
+        });
+        node.replaceChild(frag,n);
+      } else if(n.nodeType===1 && n.tagName!=='BR'){ walk(n); }
+    });
+  })(el);
+}
+if(!reduce){
+  const heads=[...document.querySelectorAll('.hero h1, h2.title')];
+  heads.forEach(splitWords);
+  const hio=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in'); hio.unobserve(e.target); }
+  }),{threshold:.2});
+  heads.forEach(h=>{
+    // hero h1 reveals right after loader
+    if(h.closest('.hero')) setTimeout(()=>h.classList.add('in'), sessionYes()?300:1400);
+    else hio.observe(h);
+  });
+  function sessionYes(){ try{return sessionStorage.getItem('sl_intro_seen')==='1'}catch(e){return false} finally{ try{sessionStorage.setItem('sl_intro_seen','1')}catch(e){} } }
+}
 
 /* ---- scroll progress ---- */
 const prog = document.getElementById('prog');
@@ -802,6 +1027,16 @@ function bookDemo(){
   const name = document.getElementById('f-name').value.trim();
   const course = document.getElementById('f-course').value;
   const msg = `Hi Raj Sir, I want to book a FREE demo class.%0AName: ${encodeURIComponent(name||'—')}%0ACourse: ${encodeURIComponent(course)}`;
+  window.open(`https://wa.me/918871570650?text=${msg}`,'_blank');
+}
+/* ---- contact enquiry → WhatsApp ---- */
+function sendEnquiry(){
+  const name = document.getElementById('c-name').value.trim();
+  const phone = document.getElementById('c-phone').value.trim();
+  const course = document.getElementById('c-course').value;
+  const note = document.getElementById('c-msg').value.trim();
+  let msg = `Hi Raj Sir, I have an enquiry.%0AName: ${encodeURIComponent(name||'—')}%0APhone: ${encodeURIComponent(phone||'—')}%0ACourse: ${encodeURIComponent(course)}`;
+  if(note) msg += `%0AMessage: ${encodeURIComponent(note)}`;
   window.open(`https://wa.me/918871570650?text=${msg}`,'_blank');
 }
 
