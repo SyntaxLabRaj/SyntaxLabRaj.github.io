@@ -180,9 +180,13 @@ header{position:sticky;top:0;z-index:100;background:rgba(6,8,24,.72);backdrop-fi
 @media(min-width:901px){
   .car-track{height:320vh;position:relative;margin-top:1.2rem}
   .car-stage{position:sticky;top:calc(50vh - 325px);height:650px;perspective:1700px}
-  .car-stage .c-grid{position:absolute;left:50%;top:50%;width:330px;height:462px;margin:-231px 0 0 -165px;display:block;transform-style:preserve-3d;perspective:none;gap:0;will-change:transform}
+  .car-stage .c-grid{position:absolute;left:50%;top:50%;width:330px;height:385px;margin:-193px 0 0 -165px;display:block;transform-style:preserve-3d;perspective:none;gap:0;will-change:transform}
   .car-stage .course{position:absolute;inset:0;opacity:1;transition:box-shadow .25s ease}
   .car-stage .c-in ul{flex:1}
+  .car-stage .c-in{padding:1.35rem}
+  .car-stage .c-in ul li{padding:.2rem 0}
+  .car-stage .c-more{margin-top:.7rem}
+  .car-stage .c-foot{padding-top:.75rem}
   .car-btn{display:flex;align-items:center;justify-content:center;position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid var(--stroke);background:rgba(10,14,36,.75);backdrop-filter:blur(8px);color:#E7ECFF;font-size:1.7rem;line-height:1;cursor:pointer;z-index:5;transition:background .25s,transform .25s}
   .car-btn:hover{background:rgba(61,90,254,.45);transform:translateY(-50%) scale(1.1)}
   .car-prev{left:0}
